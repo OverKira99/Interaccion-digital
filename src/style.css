@@ -1,0 +1,258 @@
+* { box-sizing: border-box }
+:root {
+  font-family: 'DM Sans Variable', system-ui, sans-serif;
+  --ink: #252729;
+  --muted: #65686a;
+  --line: #e3e5e5;
+  --primary: #262829;
+  --hero: #e9ebeb;
+  color: var(--ink);
+  background: #f7f8f8;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+}
+body, h1, h2, p { margin: 0 }
+button, input, textarea, select { font: inherit; color: inherit }
+button { border: 0; background: none; padding: 0; cursor: pointer }
+button, a, select { touch-action: manipulation; -webkit-tap-highlight-color: transparent }
+button:disabled { opacity: .55; cursor: default }
+a { text-decoration: none }
+svg { flex: none }
+:focus-visible, :is(.status,.owner):focus-within { outline: 3px solid #177553; outline-offset: 2px }
+.btn, .icon-btn, .jobs-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  gap: 8px;
+  min-height: 42px;
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: -.015em;
+  border-radius: 10px;
+  transition: background .16s, box-shadow .16s, color .16s;
+}
+.btn {
+  padding: 0 15px;
+  background: white;
+  border: 1px solid #d7dada;
+  box-shadow: 0 2px 3px #181b1c06;
+}
+.primary { background: var(--primary); border-color: transparent; color: white; box-shadow: 0 2px 3px #181b1c1c }
+.icon-btn { color: var(--muted); width: 38px; min-height: 38px }
+.container { width: min(1080px, 100% - 32px); margin-inline: auto }
+.site-header { background: white; border-bottom: 1px solid var(--line) }
+.topbar, .brand, .top-actions, .subject, .title-row, .dates span, .team, .avatars, .tasks-title,
+.task-actions, .progress-heading, .task-title, .owner, .task-date, .status, .sync { display: flex; align-items: center }
+.topbar { min-height: 68px }
+.brand { font-size: 20px; font-weight: 820; letter-spacing: -.055em; gap: 8px }
+.brand img { width: 32px; height: 32px }
+.jobs-btn { color: #505556; padding: 0 5px }
+.jobs-btn span, .new-room span { display: none }
+.top-actions { margin-left: auto; gap: 8px }
+.top-actions .btn { min-height: 40px; padding: 0 11px }
+.top-actions .reminders-btn { background: none; border-color: transparent; box-shadow: none; padding: 0 4px }
+.reminder-banner {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  background: #fff8d8;
+  border: 1px solid #f6e384;
+  border-radius: 16px;
+  margin-top: 14px;
+  padding: 16px 20px;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.reminder-banner ul { margin: 4px 0 0; list-style: none; padding: 0 }
+.reminder-banner li + li { margin-top: 4px }
+.hero {
+  background: var(--hero);
+  border-radius: 20px;
+  margin-top: 18px;
+  position: relative;
+  overflow: hidden;
+  padding: 20px;
+  isolation: isolate;
+}
+.hero-copy { min-width: 0; overflow-wrap: anywhere }
+.hero-art { width: 34%; position: absolute; right: 0; top: 16px; z-index: -1 }
+.subject { color: #345348; font-size: 14px; gap: 7px; font-weight: 650 }
+.title-row { gap: 5px; margin: 7px 0 13px }
+.title-row, .subject { max-width: 69% }
+h1 { font-size: clamp(22px, 5.7vw, 36px); line-height: 1.16; letter-spacing: -.045em; font-weight: 760 }
+.title-row .icon-btn { width: 30px; color: #585e5e }
+.dates { display: flex; flex-wrap: wrap; gap: 7px 16px }
+.dates span { gap: 5px; font-size: 13px; font-weight: 470; color: #4a5050 }
+.dates svg { margin-right: 2px; color: #545959 }
+.dates b { font-weight: 680; color: #313536 }
+.team { margin-top: 12px; min-height: 40px; gap: 10px; font-size: 13px; color: #444949; font-weight: 550 }
+.team > svg { color: #434747 }
+.avatar, .count, .task-icon { display: inline-grid; place-items: center; flex: none }
+.avatar { border-radius: 50%; width: 30px; height: 30px; font-size: 12px; font-weight: 740; color: #565a5a; background: #eff0f0 }
+.avatars .avatar { border: 2px solid var(--hero); width: 34px; height: 34px }
+.avatars .avatar + .avatar { margin-left: -7px }
+.avatar.color-0 { color: #17533b; background: #a6edcc }
+.avatar.color-1 { color: #673630; background: #ffb4b4 }
+.avatar.color-2 { color: #604f0f; background: #f6e384 }
+.avatar.color-3 { color: #ffffff; background: #424547 }
+.avatar.color-4 { color: #752e2e; background: #ffd0d0 }
+.avatar.color-5 { color: #225943; background: #d1f8e5 }
+.progress-card, .task-list, .empty-tasks {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 2px 5px #181b1c04;
+}
+.progress-card { margin-top: 14px; padding: 16px; position: relative }
+.progress-heading { justify-content: space-between }
+.progress-heading h2 { font-size: 16px; font-weight: 680; letter-spacing: -.02em }
+.progress-heading strong { font-size: 18px; color: var(--primary) }
+.progress-track { margin: 10px 0 8px; height: 9px; background: #eef0f0; border-radius: 10px }
+.progress-track span { display: block; height: 100%; border-radius: inherit; background: #46d38e; transition: width .25s }
+.progress-info p { font-size: 13px; color: var(--muted); font-weight: 500; line-height: 28px }
+.summary-btn { position: absolute; right: 16px; bottom: 10px; padding: 0; border: none; box-shadow: none; font-size: 13px; color: #343636 }
+.tasks { margin-top: 24px }
+.tasks-title { gap: 9px }
+.tasks-title h2 { font-size: 23px; letter-spacing: -.04em; font-weight: 740 }
+.count { border-radius: 9px; height: 25px; min-width: 26px; padding: 0 7px; background: #e7e9e9; font-size: 14px; font-weight: 700; color: #383d3d }
+.task-actions { gap: 10px; margin: 12px 0 }
+.task-actions .btn { flex: 1; padding: 0 8px }
+.shuffle-btn svg { color: var(--primary) }
+.task-list { overflow: hidden }
+.table-heading { display: none }
+.task-row { display: grid; grid-template-columns: minmax(0,1fr) minmax(0, .75fr) 119px; align-items: center; padding: 10px 14px 14px; gap: 6px 10px }
+.task-row + .task-row { border-top: 1px solid #eceeee }
+.task-title {
+  text-align: left;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 620;
+  letter-spacing: -.015em;
+  overflow-wrap: anywhere;
+  grid-column: 1 / -2;
+  grid-row: 1;
+  min-height: 40px;
+}
+.task-icon { background: #d9f8e9; color: #19754c; width: 34px; height: 34px; border-radius: 10px }
+.task-icon.color-1 { background: #fff5c9; color: #896d0a }
+.task-icon.color-2 { background: #ffe2e2; color: #ad3838 }
+.task-icon.color-3 { background: #e9ebeb; color: #4c5252 }
+.task-icon.color-4 { background: #d9f8e9; color: #19754c }
+.task-icon.color-5 { background: #fff5c9; color: #896d0a }
+.row-actions { display: flex; grid-row: 1; grid-column: -2; justify-self: end }
+.row-actions .icon-btn { width: 38px; min-height: 44px }
+.owner, .status { position: relative; cursor: pointer; width: fit-content; min-width: 0; max-width: 100% }
+.owner { gap: 6px; min-height: 40px; font-size: 13px; color: #404444; font-weight: 520; border-radius: 8px }
+.owner .avatar { width: 26px; height: 26px }
+.owner-name { overflow: hidden; white-space: nowrap; text-overflow: ellipsis }
+.owner > svg, .task-date svg { color: #767d7d }
+.task-date { font-size: 13px; color: #515555; gap: 6px; font-weight: 490 }
+.status { font-size: 12px; gap: 6px; font-weight: 650; padding: 0 10px; height: 33px; border-radius: 30px; white-space: nowrap }
+.dot { width: 8px; height: 8px; border-radius: 50%; flex: none; background: var(--dot) }
+.pending { color: #a52323; background: #ffe3e3; --dot: #ff5252 }
+.doing { color: #695512; background: #fff5c9; --dot: #f6e384 }
+.doing .dot { box-shadow: 0 0 0 1px #c9ad29 }
+.done { color: #146440; background: #daf8e9; --dot: #46d38e }
+.empty-tasks, .sync { color: var(--muted); font-size: 14px; text-align: center; justify-content: center; gap: 7px; padding: 24px 10px }
+.sync { font-size: 13px; padding-bottom: 34px }
+.sync.live svg { color: #198658 }
+.sync.offline { color: #a52323 }
+.toast:not(:empty) { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: var(--ink); color: white; padding: 13px 18px; border-radius: 12px; font-size: 14px; width: max-content; max-width: 90%; z-index: 10 }
+.welcome { margin: 18vh auto; max-width: 550px; text-align: center; padding: 16px }
+.welcome > * { margin: 8px }
+@media (max-width: 509px) {
+  .task-date { justify-self: center; text-align: center; text-wrap: balance }
+  .status { justify-self: end; height: 36px }
+  .team { flex-wrap: wrap }
+  .jobs-btn { min-width: 32px }
+}
+@media (max-width: 579px) {
+  .share-btn span, .new-room span { display: none }
+  .top-actions .reminders-btn { padding: 0 3px; gap: 5px; font-size: 13px }
+}
+@media (max-width: 410px) {
+  .top-actions .btn { padding-inline: 9px }
+  .task-date svg { display: none }
+  .task-row { grid-template-columns: minmax(0,1fr) 54px 119px; gap: 6px 8px }
+  .owner { gap: 4px }
+}
+@media (max-width: 374px) {
+  .container { width: calc(100% - 20px) }
+  .top-actions { gap: 5px }
+  .task-row { gap: 4px 8px; padding-inline: 10px }
+  .task-actions .btn { font-size: 13px; gap: 5px }
+  .progress-card { padding: 13px 10px }
+  .summary-btn { bottom: 7px; right: 10px }
+}
+@media (max-width: 349px) {
+  .brand { gap: 5px; font-size: 18px }
+  .jobs-btn { min-width: 24px; padding: 0 }
+  .top-actions .btn { padding-inline: 7px }
+  .top-actions .reminders-btn { padding-inline: 2px }
+  .owner .avatar { display: none }
+  .status { padding-inline: 8px }
+  .task-row { grid-template-columns: minmax(0,1fr) 54px 115px }
+  .progress-info p, .summary-btn { font-size: 12px }
+}
+@media (min-width: 510px) {
+  .hero-art { top: 50%; transform: translateY(-50%) }
+  .hero-copy { width: 67% }
+  .subject, .title-row { max-width: none }
+  .task-row { grid-template-columns: 1fr 1fr 130px }
+  .owner, .task-date, .status { font-size: 14px }
+}
+@media (min-width: 700px) {
+  h1 { font-size: clamp(28px, 3.65vw, 36px) }
+  .container { width: min(1080px, 100% - 72px) }
+  .topbar { min-height: 76px }
+  .brand { font-size: 23px; gap: 10px }
+  .brand img { width: 36px; height: 36px }
+  .brand:after { content: ''; height: 25px; margin: 0 14px; border-right: 1px solid var(--line) }
+  .top-actions { gap: 12px }
+  .top-actions .btn, .task-actions .btn { padding: 0 16px; flex: none; min-height: 42px }
+  .hero { margin-top: 28px; padding: 25px 32px }
+  .title-row { gap: 10px; margin: 8px 0 15px }
+  .hero-art { height: 95%; width: 35%; right: 2% }
+  .team { margin-top: 17px; font-size: 14px }
+  .progress-card { margin-top: 18px; display: flex; align-items: center; gap: 40px; padding: 20px 26px }
+  .progress-info { flex: 1 }
+  .progress-track { margin: 11px 0 9px; height: 10px }
+  .progress-info p { line-height: 18px; font-size: 14px }
+  .progress-heading h2 { font-size: 17px }
+  .summary-btn { position: static; padding: 0 16px; font-size: 14px; border: 1px solid #d7dada; background: #f8f9f9 }
+  .tasks { margin-top: 28px }
+  .tasks-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 15px }
+  .tasks-title h2 { font-size: 25px }
+  .task-actions { margin: 0 }
+}
+@media (min-width: 850px) {
+  .jobs-btn span { display: inline }
+  .dates span { font-size: 14px }
+  .dates span + span { border-left: 1px solid #c7cdcd; padding-left: 16px }
+  .task-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1.15fr) minmax(108px, .9fr) 130px 114px; gap: 12px; padding: 11px 22px; align-items: center }
+  .table-heading { background: #f9fafa; border-bottom: 1px solid var(--line); color: #646868; font-size: 13px; font-weight: 610; padding-block: 13px }
+  .task-title, .row-actions { grid-area: auto; padding: 0 }
+  .task-title { gap: 12px }
+  .owner { gap: 8px }
+  .owner .avatar { width: 30px; height: 30px }
+  .status { font-size: 13px; padding: 0 12px; gap: 7px }
+  .task-date { gap: 8px }
+}
+@media (min-width: 580px) {
+  .new-room span { display: inline }
+}
+@media (min-width: 1000px) {
+  .task-grid { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) .85fr .72fr 114px; padding-inline: 26px }
+  .hero { padding-inline: 36px }
+  .task-title { font-size: 15.5px }
+}
+@media (hover: hover) {
+  .btn:enabled:hover, .icon-btn:hover, .jobs-btn:hover { background: #edefef; color: #191b1b }
+  .primary:enabled:hover { background: #3d4242; color: white }
+  .team:hover, .task-title:hover { color: var(--primary) }
+  .owner:hover, .status:hover { filter: brightness(.95) }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important }
+}

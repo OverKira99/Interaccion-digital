@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 230" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="back" x2=".75" y2="1">
+      <stop stop-color="#fafbfb"/><stop offset="1" stop-color="#f6f8f8"/>
+    </linearGradient>
+    <g id="spark" fill="#fff" stroke="#353939" stroke-width="2">
+      <path d="M0 -13Q1 -2 10 0Q1 2 0 13Q-1 2 -10 0Q-1 -2 0 -13Z"/>
+    </g>
+  </defs>
+  <path d="M75 176C38 137 88 94 143 104C202 112 195 15 298 24C378 30 351 100 392 118C451 145 409 202 360 205H128Z" fill="url(#back)"/>
+  <ellipse cx="235" cy="205" rx="162" ry="9" fill="#cdd1d1"/>
+  <path d="M0 139c40 8 97-19 77-42s-62 26-21 38s73-36 85-60" stroke="#707878" stroke-dasharray="5 7" stroke-width="2.4"/>
+  <g stroke="#252929" stroke-width="2.7">
+    <!-- Paper plane -->
+    <path d="m80 42 107 -19 -53 69 -12 -31Z" fill="#fff"/>
+    <path d="m122 61 65 -38 -53 69Z" fill="#92eabc"/>
+    <path d="m122 61 -4 21 69 -59Z" fill="#46d38e"/>
+    <path d="m118 82 16 10 -4 -20Z" fill="#259763"/>
+    <!-- Book at the bottom -->
+    <path d="M133 168h151v37H133q-15 -1 -15 -18t15 -19Z" fill="#ff5252"/>
+    <path d="M204 168h80v37h-80q-15 -1 -15 -18t15 -19Z" fill="#ff8686"/>
+    <path d="M285 174q-7 13 0 25h-80q-10 0 -10 -12.5t10 -12.5Z" fill="#fffdf6"/>
+    <path d="M209 183h70m-51 8h52" stroke="#c5c9c9" stroke-width="2"/>
+    <path d="M142 169q-13 16 0 35m10-35q-13 16 0 35" stroke="#ffcece" stroke-width="4"/>
+    <!-- Coral notebook -->
+    <g transform="rotate(-6 182 166)">
+      <path d="M101 137h155q12 0 12 15t-12 15H101Z" fill="#e5cc4e"/>
+      <path d="M101 137h99q12 0 12 15t-12 15h-99Z" fill="#f6e384"/>
+      <path d="M101 142q6 10 0 20h97q8 0 8-10t-8-10Z" fill="#fffdf6"/>
+      <path d="M105 150h86" stroke="#d6d3c7" stroke-width="2"/>
+      <path d="M137 152h14v26l-7-6-7 6Z" fill="#ff5252"/>
+      <path d="M230 143q6 10 0 18m9-18q6 10 0 18" stroke="#fff3cf"/>
+    </g>
+    <!-- Top book -->
+    <g transform="rotate(4 175 133)">
+      <path d="M145 101h126v33H145q-16 0 -16 -16t16 -17Z" fill="#46d38e"/>
+      <path d="M193 101h78v33h-78q-14 0 -14 -16t14 -17Z" fill="#92eabc"/>
+      <path d="M272 106q-6 11 0 23h-78q-9 0 -9 -11t9-12Z" fill="#fffdf6"/>
+      <path d="M193 115h69m-54 7h54" stroke="#c3dbd1" stroke-width="2"/>
+      <path d="M146 110q-4 3 -4 8" stroke="white" stroke-width="4"/>
+    </g>
+    <!-- Traffic light -->
+    <g transform="rotate(12 300 136)">
+      <path d="M296 31h33q22 0 22 22v124q0 22-22 22h-33Z" fill="#747c7c" stroke-width="3.4"/>
+      <path d="M337 40v149" stroke="#9ea6a6" stroke-width="4"/>
+      <rect x="253" y="31" width="85" height="168" rx="23" fill="#333738" stroke="#1d2020" stroke-width="3.6"/>
+      <path d="M259 67V54q0-16 18-17h32" stroke="#6d7474" stroke-width="4"/>
+      <g stroke="#1d2020" stroke-width="3.4">
+        <circle cx="295" cy="66" r="23" fill="#ff5252"/>
+        <circle cx="295" cy="115" r="23" fill="#f6e384"/>
+        <circle cx="295" cy="164" r="23" fill="#46d38e"/>
+      </g>
+      <path d="M310 70q-2 10-13 12" stroke="#d33636" stroke-width="6"/>
+      <path d="M310 119q-2 10-13 12" stroke="#e3c447" stroke-width="6"/>
+      <path d="M310 168q-2 10-13 12" stroke="#24b971" stroke-width="6"/>
+      <path d="M281 62q2-8 10-10m-10 59q2-8 10-10m-10 59q2-8 10-10" stroke="#fff" stroke-width="5"/>
+    </g>
+    <path d="m374 57 14-8m-9 23 20 1m-24 13 12 8" stroke-width="4.5" stroke="#3e4242"/>
+    <path d="m248 42 -11-12m21 4 -2-14" stroke-width="4" stroke="#3e4242"/>
+    <path d="m360 155 4 12 11 4-11 4-4 12-4-12-11-4 11-4ZM91 83l3 10 9 3-9 3-3 10-3-10-9-3 9-3Z" fill="#f6e384" stroke-width="2.2"/>
+  </g>
+  <use href="#spark" x="216" y="73"/>
+  <use href="#spark" x="393" y="128"/>
+  <use href="#spark" x="80" y="183"/>
+  <g fill="#5f6767"><circle cx="214" cy="29" r="3"/><circle cx="366" cy="112" r="4"/><circle cx="119" cy="117" r="3"/><circle cx="59" cy="60" r="3"/></g>
+</svg>

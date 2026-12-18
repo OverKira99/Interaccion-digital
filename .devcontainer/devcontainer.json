@@ -1,0 +1,12 @@
+{
+  "name": "SyncU",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
+  "postCreateCommand": "npm ci",
+  "forwardPorts": [5173],
+  "portsAttributes": {
+    "5173": {
+      "label": "SyncU (Vite)",
+      "onAutoForward": "openBrowser"
+    }
+  }
+}
